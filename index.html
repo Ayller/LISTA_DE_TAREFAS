@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tarefas</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1 class="logo">Tarefas</h1>
+
+      <nav class="nav-categorias">
+        <button class="nav-item ativo" data-filtro="todas">
+          <span class="nav-icone">📋</span> Todas
+          <span class="nav-contagem" id="cont-todas">0</span>
+        </button>
+        <button class="nav-item" data-filtro="hoje">
+          <span class="nav-icone">📅</span> Hoje
+          <span class="nav-contagem" id="cont-hoje">0</span>
+        </button>
+        <button class="nav-item" data-filtro="pendentes">
+          <span class="nav-icone">⏳</span> Pendentes
+          <span class="nav-contagem" id="cont-pendentes">0</span>
+        </button>
+        <button class="nav-item" data-filtro="concluidas">
+          <span class="nav-icone">✅</span> Concluídas
+          <span class="nav-contagem" id="cont-concluidas">0</span>
+        </button>
+      </nav>
+
+      <div class="separador"></div>
+
+      <p class="label-secao">Categorias</p>
+      <nav class="nav-categorias" id="lista-categorias"></nav>
+
+      <button class="btn-nova-categoria" id="btn-nova-categoria">+ Nova categoria</button>
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="principal">
+
+      <header class="cabecalho">
+        <div>
+          <h2 id="titulo-filtro">Todas as tarefas</h2>
+          <p class="subtitulo" id="subtitulo-filtro"></p>
+        </div>
+        <div class="cabecalho-acoes">
+          <select class="select-ordenar" id="select-ordenar">
+            <option value="criacao">Mais recentes</option>
+            <option value="prazo">Prazo</option>
+            <option value="prioridade">Prioridade</option>
+            <option value="nome">Nome A–Z</option>
+          </select>
+          <button class="btn-primario" id="btn-nova-tarefa">+ Nova tarefa</button>
+        </div>
+      </header>
+
+      <div class="lista-tarefas" id="lista-tarefas">
+        <p class="vazio" id="msg-vazio">Nenhuma tarefa aqui ainda.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal: Nova / Editar tarefa -->
+  <div class="modal-overlay" id="modal-tarefa" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-cabecalho">
+        <h3 id="modal-titulo">Nova tarefa</h3>
+        <button class="btn-fechar" id="btn-fechar-tarefa">✕</button>
+      </div>
+
+      <div class="modal-corpo">
+        <label class="campo">
+          <span>Título</span>
+          <input type="text" id="input-titulo" placeholder="O que precisa ser feito?" maxlength="120">
+        </label>
+
+        <label class="campo">
+          <span>Descrição</span>
+          <textarea id="input-descricao" placeholder="Detalhes opcionais..." rows="3"></textarea>
+        </label>
+
+        <div class="campo-linha">
+          <label class="campo">
+            <span>Prioridade</span>
+            <select id="input-prioridade">
+              <option value="baixa">🟢 Baixa</option>
+              <option value="media" selected>🟡 Média</option>
+              <option value="alta">🔴 Alta</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Prazo</span>
+            <input type="date" id="input-prazo">
+          </label>
+        </div>
+
+        <label class="campo">
+          <span>Categoria</span>
+          <div class="campo-categoria">
+            <select id="input-categoria">
+              <option value="">— Sem categoria —</option>
+            </select>
+            <button type="button" class="btn-inline" id="btn-criar-cat-modal">+ Criar</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="modal-rodape">
+        <button class="btn-secundario" id="btn-cancelar-tarefa">Cancelar</button>
+        <button class="btn-primario" id="btn-salvar-tarefa">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Nova categoria -->
+  <div class="modal-overlay" id="modal-categoria" aria-hidden="true">
+    <div class="modal modal-pequeno">
+      <div class="modal-cabecalho">
+        <h3>Nova categoria</h3>
+        <button class="btn-fechar" id="btn-fechar-categoria">✕</button>
+      </div>
+      <div class="modal-corpo">
+        <label class="campo">
+          <span>Nome</span>
+          <input type="text" id="input-nome-categoria" placeholder="Ex: Trabalho, Pessoal..." maxlength="30">
+        </label>
+        <label class="campo">
+          <span>Cor</span>
+          <div class="cores-grade" id="cores-grade"></div>
+        </label>
+      </div>
+      <div class="modal-rodape">
+        <button class="btn-secundario" id="btn-cancelar-categoria">Cancelar</button>
+        <button class="btn-primario" id="btn-salvar-categoria">Criar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
